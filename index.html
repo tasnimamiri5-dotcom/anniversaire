@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire My Bitizya! 🥳</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Palette de couleurs: Beige background, avec touches de bleu et vert */
+            background-color: #F7F4EB; 
+            color: #2B4257; /* Bleu foncé pour le texte */
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Courier New', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Container Principal style 'Cute & Funny' */
+        .card-container {
+            background-color: #FFFFFF;
+            border: 4px solid #4A7C59; /* Vert */
+            padding: 2.5rem 1.5rem;
+            border-radius: 30px;
+            box-shadow: 8px 8px 0px #2B4257; /* Ombre style cartoon/funny */
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            animation: bounceIn 1s ease;
+        }
+
+        /* Titres & Textes humoristiques */
+        h1 {
+            font-size: 2.2rem;
+            color: #2B4257; /* Bleu */
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .sub-title {
+            font-size: 1.5rem;
+            color: #4A7C59; /* Vert */
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: pulse 1.5s infinite;
+        }
+
+        .funny-emoji {
+            font-size: 4rem;
+            margin: 1rem 0;
+            display: inline-block;
+            animation: spin 3s linear infinite;
+        }
+
+        .wishes {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            background-color: #E9EED6; /* Vert très clair */
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px dashed #4A7C59;
+            margin-bottom: 2rem;
+        }
+
+        .highlight-blue {
+            color: #3A86C8;
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .jawherta {
+            color: #ff477e; /* Rose/Rouge pour la perle */
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Bouton Funny */
+        .btn-funny {
+            background-color: #3A86C8; /* Bleu */
+            color: white;
+            border: 3px solid #2B4257;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0px #2B4257;
+            transition: all 0.1s ease;
+        }
+
+        .btn-funny:hover {
+            background-color: #4A7C59; /* Change en vert au survol */
+            transform: scale(1.05);
+        }
+
+        .btn-funny:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0px #2B4257;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            70% { transform: scale(0.9); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Canvas Confetti */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <div class="card-container">
+        <div class="funny-emoji">🤪</div>
+        
+        <h1>Joyeux ya rouhii ! ❤️</h1>
+        <span class="sub-title">HBD to you! 🎉</span>
+        
+        <p class="wishes">
+            Lioom 3idek ya a7la we7ed fil 3alem! 🥳 <br>
+            <span class="highlight-blue">Love you my bitizya 🍑🔥</span>
+            Koll 3am w enti b alf 7ajja behya, ya <span class="jawherta">jawhertiii bnayette</span> 💎✨
+        </p>
+
+        <button class="btn-funny" onclick="startParty()">Idghet hna ya jawhertiii! 🚀</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let pieces = [];
+        let animationFrame;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Les couleurs demandées pour les confettis
+        const colors = ['#3A86C8', '#4A7C59', '#E9EED6', '#2B4257'];
+
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 12 + 8; // Plus grand pour faire plus funny
+                this.speed = Math.random() * 5 + 3;
+            }
+            update() {
+                this.y += this.speed;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                // Formes rigolotes (rectangles ou carrés)
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function setupConfetti() {
+            pieces = [];
+            for (let i = 0; i < 150; i++) {
+                pieces.push(new Confetti());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            animationFrame = requestAnimationFrame(animate);
+        }
+
+        function startParty() {
+            setupConfetti();
+            cancelAnimationFrame(animationFrame);
+            animate();
+            
+            // Funny alert fill l'ecran
+            setTimeout(() => {
+                alert("aslemaaa habibiiii! 😂🎂");
+            }, 500);
+        }
+    </script>
+</body>
+</html>
